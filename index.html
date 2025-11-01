@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Feliz Cumple</title>
+</head>
+<body>
+    <!-- Canvas para el confeti -->
+    <canvas id="myCanvas"></canvas>
+
+    <div class="container">
+        <div id="Congrattext">
+            <h1>¡Feliz cumple Marcos!!!</h1>
+            <button class="Congratbutton" type="button">🎉</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const canvas = document.getElementById('myCanvas');
+        const myConfetti = confetti.create(canvas, { resize: true, useWorker: true });
+
+        document.querySelector(".Congratbutton").addEventListener("click", () => {
+            myConfetti({
+                particleCount: 180,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+        });
+    </script>
+</body>
+</html>
